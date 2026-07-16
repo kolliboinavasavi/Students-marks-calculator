@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Marks Calculator</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#f2f2f2;
+    text-align:center;
+}
+
+.container{
+    width:350px;
+    margin:30px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+input{
+    width:90%;
+    padding:8px;
+    margin:8px;
+}
+
+button{
+    padding:10px 20px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkgreen;
+}
+
+h3{
+    color:blue;
+}
+</style>
+
+<script>
+function calculate()
+{
+    var m1=Number(document.getElementById("m1").value);
+    var m2=Number(document.getElementById("m2").value);
+    var m3=Number(document.getElementById("m3").value);
+    var m4=Number(document.getElementById("m4").value);
+    var m5=Number(document.getElementById("m5").value);
+
+    var total=m1+m2+m3+m4+m5;
+    var average=total/5;
+
+    var grade;
+
+    if(average>=90)
+        grade="A";
+    else if(average>=80)
+        grade="B";
+    else if(average>=70)
+        grade="C";
+    else if(average>=60)
+        grade="D";
+    else
+        grade="Fail";
+
+    document.getElementById("total").innerHTML="Total Marks : "+total;
+    document.getElementById("average").innerHTML="Average : "+average;
+    document.getElementById("grade").innerHTML="Grade : "+grade;
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Marks Calculator</h2>
+
+<input type="number" id="m1" placeholder="Subject 1 Marks"><br>
+
+<input type="number" id="m2" placeholder="Subject 2 Marks"><br>
+
+<input type="number" id="m3" placeholder="Subject 3 Marks"><br>
+
+<input type="number" id="m4" placeholder="Subject 4 Marks"><br>
+
+<input type="number" id="m5" placeholder="Subject 5 Marks"><br><br>
+
+<button onclick="calculate()">Calculate</button>
+
+<h3 id="total"></h3>
+<h3 id="average"></h3>
+<h3 id="grade"></h3>
+
+</div>
+
+</body>
+</html>>
